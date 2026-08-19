@@ -1,0 +1,151 @@
+{
+    "organizationId": "6a5785940014d39961f5",
+    "projectId": "6a7c6f92002711d3feb0",
+    "projectName": "MyStuffsBetter",
+    "endpoint": "https://sgp.cloud.appwrite.io/v1",
+    "settings": {
+        "services": {
+            "account": true,
+            "avatars": true,
+            "databases": true,
+            "locale": true,
+            "health": true,
+            "storage": true,
+            "teams": true,
+            "users": true,
+            "sites": true,
+            "functions": true,
+            "graphql": true,
+            "messaging": true
+        },
+        "protocols": {
+            "rest": true,
+            "graphql": true,
+            "websocket": true
+        },
+        "auth": {
+            "methods": {
+                "jwt": true,
+                "phone": true,
+                "invites": true,
+                "anonymous": true,
+                "email-otp": true,
+                "magic-url": true,
+                "email-password": true
+            },
+            "security": {
+                "duration": 31536000,
+                "limit": null,
+                "sessionsLimit": 10,
+                "passwordHistory": null,
+                "passwordDictionary": false,
+                "personalDataCheck": false,
+                "sessionAlerts": false,
+                "mockNumbers": []
+            }
+        }
+    },
+    "tablesDB": [
+        {
+            "$id": "mystuffsbetter",
+            "name": "mystuffsbetter",
+            "enabled": true
+        }
+    ],
+    "tables": [
+        {
+            "$id": "binders",
+            "$permissions": [
+                "create(\"users\")",
+                "read(\"any\")"
+            ],
+            "databaseId": "mystuffsbetter",
+            "name": "binders",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "name",
+                    "type": "varchar",
+                    "required": true,
+                    "size": 255
+                },
+                {
+                    "key": "userId",
+                    "type": "varchar",
+                    "required": true,
+                    "size": 255
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "userId_idx",
+                    "type": "key",
+                    "columns": ["userId"],
+                    "orders": ["ASC"]
+                }
+            ]
+        },
+        {
+            "$id": "cards",
+            "$permissions": [
+                "create(\"users\")",
+                "read(\"any\")"
+            ],
+            "databaseId": "mystuffsbetter",
+            "name": "cards",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "binderId",
+                    "type": "varchar",
+                    "required": true,
+                    "size": 255
+                },
+                {
+                    "key": "name",
+                    "type": "varchar",
+                    "required": true,
+                    "size": 255
+                },
+                {
+                    "key": "imageFileId",
+                    "type": "varchar",
+                    "required": true,
+                    "size": 255
+                },
+                {
+                    "key": "position",
+                    "type": "integer",
+                    "required": true
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "binderId_idx",
+                    "type": "key",
+                    "columns": ["binderId"],
+                    "orders": ["ASC"]
+                }
+            ]
+        }
+    ],
+    "buckets": [
+        {
+            "$id": "card-images",
+            "$permissions": [
+                "create(\"users\")",
+                "read(\"any\")"
+            ],
+            "name": "card-images",
+            "enabled": true,
+            "fileSecurity": true,
+            "maximumFileSize": 10485760,
+            "allowedFileExtensions": ["jpg", "jpeg", "png", "gif", "webp"],
+            "compression": "gzip",
+            "encryption": true,
+            "antivirus": true
+        }
+    ]
+}
